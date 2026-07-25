@@ -1,5 +1,6 @@
 import pygame
 import pygame.gfxdraw
+from datetime import datetime
 
 DARK_GREY = (45, 45, 45)
 LIGHT_GREY = (229, 229, 229)
@@ -10,16 +11,21 @@ class AnalogClock:
         self.__size = size
         self.__position = position
         self.__rotation_surface = pygame.Surface((window_width, window_height), pygame.SRCALPHA)
-
+        self.__hour = 0
+        self.__minute = 0
+        self.__second = 0 
     def update(self):
-        pass
+        now = datetime.now()
+        self.__hour = now.hour % 12
+        self.__minute = now.minute
+        self.__second = now.second
 
     def draw(self, window):
         self.__draw_face(window)
         self.__draw_hour_marks(window)
-        self.__draw_minute_hand(window, 30)
-        self.__draw_hour_hand(window, 3, 30)
-        self.__draw_second_hand(window, 0)
+        self.__draw_minute_hand(window, self.__minute)
+        self.__draw_hour_hand(window, self.__hour, self.__minute)
+        self.__draw_second_hand(window, self.__second)
         self.__draw_circle(window, self.__position, 15, DARK_GREY)
 
     def __draw_circle(self, window, position, size, color):

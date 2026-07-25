@@ -19,7 +19,8 @@ class AnalogClock:
         self.__draw_hour_marks(window)
         self.__draw_minute_hand(window, 30)
         self.__draw_hour_hand(window, 3, 30)
-
+        self.__draw_second_hand(window, 0)
+        self.__draw_circle(window, self.__position, 15, DARK_GREY)
 
     def __draw_circle(self, window, position, size, color):
         pygame.gfxdraw.aacircle(window, position[0], position[1], size, color)
@@ -45,9 +46,9 @@ class AnalogClock:
             window.blit(rotated_surface, rotated_rect)
             self.__draw_circle(window, self.__position, self.__size - 60, WHITE)
 
-    def __draw_hand(self, window, hand_width, hand_length, angle, color):
+    def __draw_hand(self, window, hand_width, hand_length, angle, color, offset = 0):
         rect_x = self.__position[0] - hand_width // 2
-        rect_y = self.__position[1] - hand_length
+        rect_y = self.__position[1] - hand_length + offset
 
         self.__rotation_surface.fill((0, 0, 0, 0))
         pygame.draw.rect(self.__rotation_surface, color, (rect_x, rect_y, hand_width, hand_length))
@@ -67,3 +68,10 @@ class AnalogClock:
         
         angle = 30 * hour + (minute/60) * 30
         self.__draw_hand(window, hand_width, hand_length, angle, DARK_GREY )
+
+    def __draw_second_hand(self, window, second):
+        hand_width = 5
+        hand_length = self.__size * 1.05
+        angle = second * 6
+
+        self.__draw_hand(window, hand_width, hand_length, angle, "red", 55)

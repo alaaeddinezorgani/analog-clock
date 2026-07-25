@@ -10,7 +10,7 @@ window = pygame.display.set_mode((WINDOW_WIDTH, WINDOW_HEIGHT))
 pygame.display.set_caption("Analog Clock")
 
 clock = pygame.time.Clock()
-analog_clock = AnalogClock(250, (300, 300))
+analog_clock = AnalogClock(250, (300, 300), WINDOW_WIDTH, WINDOW_HEIGHT)
 
 while True:
     # 1. event handling

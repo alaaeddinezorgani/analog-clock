@@ -6,15 +6,17 @@ LIGHT_GREY = (229, 229, 229)
 WHITE = (255, 255, 255)
 
 class AnalogClock:
-    def __init__(self, size, position):
+    def __init__(self, size, position, window_width, window_height):
         self.__size = size
         self.__position = position
+        self.__rotation_surface = pygame.Surface((window_width, window_height), pygame.SRCALPHA)
 
     def update(self):
         pass
 
     def draw(self, window):
         self.__draw_face(window)
+        self.__draw_hour_marks(window)
 
 
     def __draw_circle(self, window, position, size, color):
@@ -25,4 +27,18 @@ class AnalogClock:
         self.__draw_circle(window, self.__position, self.__size, DARK_GREY)
         self.__draw_circle(window, self.__position, self.__size - 30, LIGHT_GREY)
         self.__draw_circle(window, self.__position, self.__size - 40, WHITE)
+    
+    def __draw_hour_marks(self, window):
+        rect_width = 10
+        rect_height = self.__size
 
+        rect_x = self.__position[0] - rect_width // 2
+        rect_y = self.__position[1] - rect_height
+        
+        for i in range(12):
+            self.__rotation_surface.fill((0, 0, 0, 0))
+            pygame.draw.rect(self.__rotation_surface, DARK_GREY, (rect_x, rect_y, rect_width, rect_height))
+            rotated_surface = pygame.transform.rotate(self.__rotation_surface, 30 * i)
+            rotated_rect = rotated_surface.get_rect(center=self.__position)
+            window.blit(rotated_surface, rotated_rect)
+            self.__draw_circle(window, self.__position, self.__size - 60, WHITE)
